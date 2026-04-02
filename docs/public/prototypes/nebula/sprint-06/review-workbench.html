@@ -1,0 +1,265 @@
+<style>
+  .review-shell,
+  .review-shell * {
+    box-sizing: border-box;
+  }
+
+  .review-shell {
+    font-family: "Segoe UI", "PingFang SC", sans-serif;
+    color: #10233d;
+  }
+
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-radius: 24px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #0f2747, #145c6e);
+    color: #f6fbff;
+  }
+
+  .review-header .title {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .review-header .meta {
+    font-size: 13px;
+    color: rgba(246, 251, 255, 0.74);
+  }
+
+  .review-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr) 320px;
+    gap: 16px;
+  }
+
+  .review-panel {
+    background: #fff;
+    border-radius: 22px;
+    border: 1px solid rgba(16, 35, 61, 0.08);
+    padding: 18px;
+    box-shadow: 0 18px 36px rgba(16, 35, 61, 0.06);
+  }
+
+  .review-panel h4 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #55708b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .queue-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .queue-card {
+    padding: 14px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #f8fbff, #f3f6fd);
+    border: 1px solid rgba(16, 35, 61, 0.08);
+  }
+
+  .queue-card strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .queue-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .queue-tag {
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: #e9f2ff;
+    color: #1d5eff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .queue-tag.risk {
+    background: #fff0cc;
+    color: #8a5d00;
+  }
+
+  .preview-stage {
+    display: grid;
+    gap: 14px;
+  }
+
+  .preview-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(29, 94, 255, 0.1), rgba(25, 161, 126, 0.12));
+  }
+
+  .preview-banner strong {
+    font-size: 16px;
+  }
+
+  .preview-toggle {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #10233d;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .preview-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 16px;
+  }
+
+  .preview-card {
+    min-height: 460px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, #10233d, #17375f);
+    padding: 18px;
+  }
+
+  .phone-shell {
+    height: 100%;
+    border-radius: 22px;
+    padding: 16px;
+    background: #f7fbff;
+  }
+
+  .phone-title {
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .phone-module {
+    padding: 14px;
+    border-radius: 16px;
+    background: #eef4ff;
+    margin-bottom: 10px;
+  }
+
+  .change-summary {
+    display: grid;
+    gap: 10px;
+  }
+
+  .change-item {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: #f6f8fc;
+    font-size: 14px;
+  }
+
+  .approval-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  .approval-item {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: #f6f8fc;
+    font-size: 14px;
+  }
+
+  .approval-item.strong {
+    background: linear-gradient(135deg, #10233d, #1d5eff);
+    color: #fff;
+  }
+</style>
+
+<div class="review-shell">
+  <div class="review-header">
+    <div>
+      <div class="title">素材审核工作台</div>
+      <div class="meta">目标：在一个页面里完成排队、预览和审批</div>
+    </div>
+    <div class="meta">待处理 12 条 · SLA 剩余 3 小时</div>
+  </div>
+
+  <div class="review-layout">
+    <section class="review-panel js-review-queue">
+      <h4>审核队列</h4>
+      <div class="queue-list">
+        <div class="queue-card">
+          <strong>618 拉新短视频</strong>
+          <div class="queue-meta">
+            <span class="queue-tag risk">高风险</span>
+            <span class="queue-tag">优先级 P1</span>
+          </div>
+          文案调整涉及价格承诺，需要优先确认。
+        </div>
+
+        <div class="queue-card">
+          <strong>品牌词图文组</strong>
+          <div class="queue-meta">
+            <span class="queue-tag">优先级 P2</span>
+            <span class="queue-tag">常规修改</span>
+          </div>
+          主图替换，落地页未改动。
+        </div>
+
+        <div class="queue-card">
+          <strong>春季直播切片</strong>
+          <div class="queue-meta">
+            <span class="queue-tag risk">中风险</span>
+            <span class="queue-tag">优先级 P1</span>
+          </div>
+          新增承诺性描述，需要再次确认证据链。
+        </div>
+      </div>
+    </section>
+
+    <section class="review-panel js-preview-stage">
+      <h4>预览与修改摘要</h4>
+      <div class="preview-stage">
+        <div class="preview-banner">
+          <div>
+            <strong>本次修改 3 处</strong>
+            <div style="margin-top: 6px; color: #55708b; font-size: 13px;">主标题、卖点文案、底部 CTA 同步调整</div>
+          </div>
+          <div class="preview-toggle">查看差异</div>
+        </div>
+
+        <div class="preview-frame">
+          <div class="preview-card">
+            <div class="phone-shell">
+              <div class="phone-title">投放素材预览</div>
+              <div class="phone-module">主标题：限时返现升级为立减 120 元</div>
+              <div class="phone-module">卖点文案：新增“24 小时内发货”承诺</div>
+              <div class="phone-module">行动按钮：从“立即咨询”调整为“立即领取”</div>
+            </div>
+          </div>
+
+          <div class="change-summary">
+            <div class="change-item">标题改动提升转化，但需要确认价格描述边界。</div>
+            <div class="change-item">文案新增时效承诺，需要核对仓配条件。</div>
+            <div class="change-item">CTA 更聚焦，但要确认落地页承接动作一致。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="review-panel js-review-panel">
+      <h4>审批侧栏</h4>
+      <div class="approval-list">
+        <div class="approval-item strong">SLA 提醒：高风险任务剩余 3 小时</div>
+        <div class="approval-item">快捷意见：价格描述需补充适用条件</div>
+        <div class="approval-item">快捷意见：发货承诺需提供履约说明</div>
+        <div class="approval-item">操作按钮：通过 / 驳回 / 转人工复核</div>
+      </div>
+    </aside>
+  </div>
+</div>

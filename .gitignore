@@ -1,0 +1,12 @@
+node_modules
+docs/.vitepress/cache
+docs/.vitepress/dist
+.npm
+.wrangler
+.vercel
+.env
+.env.local
+.dev.vars
+.Library
+Library
+.DS_Store
